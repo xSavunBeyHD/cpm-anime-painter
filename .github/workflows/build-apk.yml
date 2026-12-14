@@ -1,0 +1,37 @@
+name: Build CPM Anime Painter APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Android Studio ZIP dosyasini cikar
+        run: unzip -o CPM_Anime_Painter_v0.4_AndroidStudio.zip
+
+      - name: Java 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Gradle 8.9 kur
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Debug APK derle
+        run: gradle assembleDebug --no-daemon
+
+      - name: APK dosyasini cikti olarak yukle
+        uses: actions/upload-artifact@v4
+        with:
+          name: CPM-Anime-Painter-v0.4-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+          
